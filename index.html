@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Oak & Grain | Custom Wooden Furniture</title>
+    <title>Sharma's Furniture | Custom Wooden Furniture, Ghaziabad</title>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
     <style>
         * {
@@ -13,21 +13,22 @@
         }
 
         :root {
-            --wood-dark: #3E2723;
-            --wood-mid: #5D4037;
-            --wood-light: #8D6E63;
-            --cream: #FAF6F2;
-            --warm-white: #FFFDF9;
-            --accent: #A1887F;
+            --wood-dark: #2C1A0E;
+            --wood-mid: #4A2F1A;
+            --wood-light: #8B6914;
+            --cream: #FDF8F3;
+            --warm-white: #FFFEFA;
+            --accent: #C49A6C;
             --text: #2D2D2D;
-            --text-light: #6B5B4F;
+            --text-light: #7A6B5D;
+            --gold: #B8860B;
         }
 
         body {
             font-family: 'Inter', sans-serif;
             color: var(--text);
             background: var(--warm-white);
-            line-height: 1.6;
+            line-height: 1.7;
         }
 
         h1, h2, h3 {
@@ -39,21 +40,25 @@
             position: fixed;
             top: 0;
             width: 100%;
-            background: rgba(255, 253, 249, 0.95);
-            backdrop-filter: blur(10px);
+            background: rgba(44, 26, 14, 0.92);
+            backdrop-filter: blur(12px);
             padding: 1rem 5%;
             display: flex;
             justify-content: space-between;
             align-items: center;
             z-index: 1000;
-            box-shadow: 0 1px 0 rgba(62, 39, 35, 0.08);
         }
 
         .logo {
             font-family: 'Playfair Display', serif;
-            font-size: 1.5rem;
+            font-size: 1.4rem;
             font-weight: 700;
-            color: var(--wood-dark);
+            color: var(--cream);
+            letter-spacing: 0.5px;
+        }
+
+        .logo span {
+            color: var(--accent);
         }
 
         .nav-links {
@@ -64,14 +69,15 @@
 
         .nav-links a {
             text-decoration: none;
-            color: var(--text-light);
+            color: #D7CCC8;
             font-weight: 500;
-            font-size: 0.95rem;
+            font-size: 0.9rem;
             transition: color 0.3s;
+            letter-spacing: 0.3px;
         }
 
         .nav-links a:hover {
-            color: var(--wood-dark);
+            color: var(--accent);
         }
 
         /* ===== HERO ===== */
@@ -81,73 +87,110 @@
             align-items: center;
             justify-content: center;
             text-align: center;
-            padding: 6rem 5% 4rem;
-            background: linear-gradient(135deg, var(--cream) 0%, #F0E6DC 100%);
+            position: relative;
+            background: url('https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=1600&q=80') center/cover no-repeat;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(44,26,14,0.7) 0%, rgba(44,26,14,0.5) 50%, rgba(44,26,14,0.8) 100%);
         }
 
         .hero-content {
-            max-width: 700px;
+            position: relative;
+            z-index: 1;
+            max-width: 750px;
+            padding: 0 2rem;
+        }
+
+        .hero .tagline {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--accent);
+            margin-bottom: 1rem;
+            font-weight: 500;
         }
 
         .hero h1 {
-            font-size: 3.5rem;
-            color: var(--wood-dark);
-            margin-bottom: 1rem;
-            line-height: 1.2;
+            font-size: 3.8rem;
+            color: white;
+            margin-bottom: 1.2rem;
+            line-height: 1.15;
+            font-weight: 600;
         }
 
         .hero p {
-            font-size: 1.15rem;
-            color: var(--text-light);
-            margin-bottom: 2rem;
+            font-size: 1.1rem;
+            color: #D7CCC8;
+            margin-bottom: 2.5rem;
+            font-weight: 300;
         }
 
         .btn {
             display: inline-block;
-            padding: 0.9rem 2.2rem;
-            background: var(--wood-dark);
-            color: white;
+            padding: 1rem 2.5rem;
+            background: var(--accent);
+            color: var(--wood-dark);
             text-decoration: none;
-            border-radius: 4px;
-            font-weight: 500;
-            font-size: 1rem;
-            transition: background 0.3s, transform 0.2s;
+            border-radius: 3px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            letter-spacing: 0.5px;
+            transition: all 0.3s;
         }
 
         .btn:hover {
-            background: var(--wood-mid);
+            background: #D4A574;
             transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(196, 154, 108, 0.3);
         }
 
         .btn-outline {
             background: transparent;
-            border: 2px solid var(--wood-dark);
-            color: var(--wood-dark);
+            border: 1.5px solid rgba(255,255,255,0.5);
+            color: white;
             margin-left: 1rem;
         }
 
         .btn-outline:hover {
-            background: var(--wood-dark);
-            color: white;
+            background: white;
+            color: var(--wood-dark);
+            border-color: white;
         }
 
         /* ===== SECTIONS ===== */
         section {
-            padding: 5rem 5%;
+            padding: 5.5rem 5%;
+        }
+
+        .section-label {
+            text-align: center;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+            font-weight: 600;
         }
 
         .section-title {
             text-align: center;
-            font-size: 2.2rem;
+            font-size: 2.4rem;
             color: var(--wood-dark);
-            margin-bottom: 0.5rem;
+            margin-bottom: 0.8rem;
         }
 
         .section-subtitle {
             text-align: center;
             color: var(--text-light);
-            margin-bottom: 3rem;
-            font-size: 1.05rem;
+            margin-bottom: 3.5rem;
+            font-size: 1rem;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
         }
 
         /* ===== ABOUT ===== */
@@ -166,38 +209,94 @@
 
         .about-img {
             width: 100%;
-            border-radius: 8px;
-            aspect-ratio: 4/3;
+            border-radius: 6px;
+            aspect-ratio: 4/5;
             object-fit: cover;
-            background: #E8D5C4;
+            box-shadow: 20px 20px 0 var(--cream);
         }
 
         .about-text h2 {
-            font-size: 2rem;
+            font-size: 2.2rem;
             color: var(--wood-dark);
-            margin-bottom: 1rem;
+            margin-bottom: 1.2rem;
         }
 
         .about-text p {
             color: var(--text-light);
-            margin-bottom: 1rem;
+            margin-bottom: 1.2rem;
             font-size: 1rem;
+            line-height: 1.8;
         }
 
         .about-text .location {
             font-weight: 600;
             color: var(--wood-dark);
             margin-top: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .about-text .exp-badge {
+            display: inline-block;
+            background: var(--wood-dark);
+            color: var(--accent);
+            padding: 0.4rem 1rem;
+            border-radius: 3px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1.2rem;
+            letter-spacing: 0.5px;
+        }
+
+        /* ===== SERVICES ===== */
+        .services {
+            background: var(--cream);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 1.5rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background: white;
+            padding: 2rem 1.5rem;
+            border-radius: 6px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(44,26,14,0.1);
+        }
+
+        .service-card .icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-card h3 {
+            font-size: 1.1rem;
+            color: var(--wood-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .service-card p {
+            font-size: 0.85rem;
+            color: var(--text-light);
         }
 
         /* ===== GALLERY ===== */
         .gallery {
-            background: var(--cream);
+            background: var(--warm-white);
         }
 
         .gallery-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
             gap: 1.5rem;
             max-width: 1200px;
             margin: 0 auto;
@@ -205,21 +304,20 @@
 
         .gallery-item {
             position: relative;
-            border-radius: 8px;
+            border-radius: 6px;
             overflow: hidden;
             aspect-ratio: 4/3;
-            background: #D7CCC8;
         }
 
         .gallery-item img {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            transition: transform 0.4s;
+            transition: transform 0.5s;
         }
 
         .gallery-item:hover img {
-            transform: scale(1.05);
+            transform: scale(1.08);
         }
 
         .gallery-item .label {
@@ -227,70 +325,28 @@
             bottom: 0;
             left: 0;
             right: 0;
-            padding: 1rem;
-            background: linear-gradient(transparent, rgba(62,39,35,0.8));
+            padding: 1.5rem 1.2rem;
+            background: linear-gradient(transparent, rgba(44,26,14,0.85));
             color: white;
             font-weight: 500;
             font-size: 0.9rem;
         }
 
-        /* ===== BEFORE / AFTER ===== */
-        .before-after {
-            background: var(--warm-white);
-        }
-
-        .ba-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            gap: 2rem;
-            max-width: 1100px;
-            margin: 0 auto;
-        }
-
-        .ba-card {
-            border-radius: 8px;
-            overflow: hidden;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
-        }
-
-        .ba-card .ba-images {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-        }
-
-        .ba-card .ba-images img {
-            width: 100%;
-            aspect-ratio: 1;
-            object-fit: cover;
-        }
-
-        .ba-card .ba-label {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-        }
-
-        .ba-card .ba-label span {
-            text-align: center;
-            padding: 0.5rem;
-            font-weight: 600;
-            font-size: 0.85rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        .ba-label span:first-child {
-            background: #EFEBE9;
-            color: var(--text-light);
-        }
-
-        .ba-label span:last-child {
+        /* ===== REVIEWS ===== */
+        .reviews {
             background: var(--wood-dark);
+        }
+
+        .reviews .section-title {
             color: white;
         }
 
-        /* ===== REVIEWS ===== */
-        .reviews {
-            background: var(--cream);
+        .reviews .section-subtitle {
+            color: #A1887F;
+        }
+
+        .reviews .section-label {
+            color: var(--accent);
         }
 
         .reviews-grid {
@@ -302,64 +358,66 @@
         }
 
         .review-card {
-            background: white;
-            padding: 1.5rem;
-            border-radius: 8px;
-            box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(196,154,108,0.2);
+            padding: 2rem;
+            border-radius: 6px;
         }
 
         .review-card p {
-            color: var(--text-light);
+            color: #D7CCC8;
             font-style: italic;
-            margin-bottom: 1rem;
+            margin-bottom: 1.2rem;
             font-size: 0.95rem;
+            line-height: 1.7;
         }
 
         .review-card .name {
             font-weight: 600;
-            color: var(--wood-dark);
+            color: var(--accent);
             font-size: 0.9rem;
         }
 
         .stars {
             color: #F5A623;
-            margin-bottom: 0.5rem;
+            margin-bottom: 0.8rem;
+            font-size: 0.9rem;
         }
 
         /* ===== CTA ===== */
         .cta {
             text-align: center;
-            background: var(--wood-dark);
-            color: white;
-            padding: 4rem 5%;
+            background: var(--cream);
+            padding: 5rem 5%;
         }
 
         .cta h2 {
-            font-size: 2rem;
+            font-size: 2.2rem;
+            color: var(--wood-dark);
             margin-bottom: 1rem;
         }
 
         .cta p {
-            color: #D7CCC8;
+            color: var(--text-light);
             margin-bottom: 2rem;
-        }
-
-        .cta .btn {
-            background: white;
-            color: var(--wood-dark);
-        }
-
-        .cta .btn:hover {
-            background: var(--cream);
+            font-size: 1.05rem;
         }
 
         /* ===== FOOTER ===== */
         footer {
             text-align: center;
-            padding: 2rem 5%;
-            background: #2C1A12;
-            color: #A1887F;
-            font-size: 0.9rem;
+            padding: 2.5rem 5%;
+            background: var(--wood-dark);
+            color: #795548;
+            font-size: 0.85rem;
+            border-top: 1px solid rgba(196,154,108,0.15);
+        }
+
+        footer .footer-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.2rem;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
         }
 
         /* ===== WHATSAPP BUTTON ===== */
@@ -374,7 +432,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
             z-index: 999;
             transition: transform 0.3s;
         }
@@ -396,12 +454,20 @@
             }
 
             .hero h1 {
-                font-size: 2.2rem;
+                font-size: 2.4rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
             }
 
             .about-grid {
                 grid-template-columns: 1fr;
-                gap: 2rem;
+                gap: 2.5rem;
+            }
+
+            .about-img {
+                box-shadow: 10px 10px 0 var(--cream);
             }
 
             .btn-outline {
@@ -410,7 +476,11 @@
             }
 
             .section-title {
-                font-size: 1.8rem;
+                font-size: 1.9rem;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
             }
         }
     </style>
@@ -419,9 +489,10 @@
 
     <!-- NAVBAR -->
     <nav>
-        <div class="logo">Oak & Grain</div>
+        <div class="logo">Sharma's <span>Furniture</span></div>
         <ul class="nav-links">
             <li><a href="#about">About</a></li>
+            <li><a href="#services">Services</a></li>
             <li><a href="#work">My Work</a></li>
             <li><a href="#reviews">Reviews</a></li>
             <li><a href="#contact">Contact</a></li>
@@ -431,9 +502,10 @@
     <!-- HERO -->
     <section class="hero">
         <div class="hero-content">
-            <h1>Custom Wooden Furniture,<br>Made at Your Home</h1>
-            <p>Handcrafted furniture built to your exact measurements, delivered right where you need it. No factory. No middlemen. Just wood and skill.</p>
-            <a href="https://wa.me/91XXXXXXXXXX" class="btn">Get a Quote on WhatsApp</a>
+            <p class="tagline">20 Years of Craftsmanship</p>
+            <h1>Custom Wooden Furniture, Made at Your Home</h1>
+            <p>Handcrafted furniture built to your exact measurements — measured, built, and finished at your doorstep. No factory. No middlemen. Just wood and skill.</p>
+            <a href="https://wa.me/91XXXXXXXXXX?text=Hi%20Saurabh%20ji%2C%20I%20want%20a%20quote%20for%20custom%20furniture" class="btn">Get a Quote on WhatsApp</a>
             <a href="#work" class="btn btn-outline">See My Work</a>
         </div>
     </section>
@@ -441,95 +513,109 @@
     <!-- ABOUT -->
     <section class="about" id="about">
         <div class="about-grid">
-            <img src="your-photo.jpg" alt="Me at work" class="about-img">
+            <img src="https://images.unsplash.com/photo-1581783898377-1c85bf937427?w=800&q=80" alt="Saurabh Sharma at work" class="about-img">
             <div class="about-text">
-                <h2>Hi, I'm [Your Name]</h2>
-                <p>I've been crafting custom wooden furniture for [X] years. Every piece is made at your home — measured, built, and finished in front of you. No compromises, no shortcuts.</p>
+                <span class="exp-badge">20+ Years Experience</span>
+                <h2>Hi, I'm Saurabh Sharma</h2>
+                <p>I've been crafting custom wooden furniture for over 20 years. Every piece is made at your home — measured, built, and finished in front of you. No compromises, no shortcuts.</p>
                 <p>I work with solid teak, sheesham, and oak. From dining tables to wardrobe interiors, if it fits your space, I can build it.</p>
-                <p class="location">📍 Serving [Your City] & surrounding areas</p>
+                <p class="location">📍 Serving Govindpuram, Ghaziabad & surrounding areas</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="services" id="services">
+        <p class="section-label">What I Build</p>
+        <h2 class="section-title">Custom Furniture Services</h2>
+        <p class="section-subtitle">Every piece is made to your exact dimensions and preference.</p>
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="icon">🪑</div>
+                <h3>Dining Tables</h3>
+                <p>Solid wood tables for 4 to 10 seater</p>
+            </div>
+            <div class="service-card">
+                <div class="icon">🚪</div>
+                <h3>Wardrobes</h3>
+                <p>Custom-fit wardrobes with soft-close</p>
+            </div>
+            <div class="service-card">
+                <div class="icon">🛏️</div>
+                <h3>Bed Frames</h3>
+                <p>King/Queen size solid wood beds</p>
+            </div>
+            <div class="service-card">
+                <div class="icon">📺</div>
+                <h3>TV Units</h3>
+                <p>Wall-mounted & floor-standing units</p>
+            </div>
+            <div class="service-card">
+                <div class="icon">📚</div>
+                <h3>Shelving</h3>
+                <p>Floor-to-ceiling custom shelves</p>
+            </div>
+            <div class="service-card">
+                <div class="icon">🔧</div>
+                <h3>Repairs</h3>
+                <p>Old furniture restoration & repair</p>
             </div>
         </div>
     </section>
 
     <!-- GALLERY -->
     <section class="gallery" id="work">
+        <p class="section-label">Portfolio</p>
         <h2 class="section-title">Recent Work</h2>
         <p class="section-subtitle">Every piece is made at the customer's home. Here are some recent projects.</p>
         <div class="gallery-grid">
             <div class="gallery-item">
-                <img src="work1.jpg" alt="Dining Table">
+                <img src="https://images.unsplash.com/photo-1533090481720-856c6e3c1fdc?w=800&q=80" alt="Dining Table">
                 <div class="label">Solid Teak Dining Table — 6 Seater</div>
             </div>
             <div class="gallery-item">
-                <img src="work2.jpg" alt="Wardrobe">
+                <img src="https://images.unsplash.com/photo-1595428774223-ef52624120d2?w=800&q=80" alt="Wardrobe">
                 <div class="label">Custom Wardrobe with Soft-Close</div>
             </div>
             <div class="gallery-item">
-                <img src="work3.jpg" alt="Coffee Table">
+                <img src="https://images.unsplash.com/photo-1506439773649-6e0eb8cfb237?w=800&q=80" alt="Coffee Table">
                 <div class="label">Sheesham Coffee Table</div>
             </div>
             <div class="gallery-item">
-                <img src="work4.jpg" alt="TV Unit">
+                <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=800&q=80" alt="TV Unit">
                 <div class="label">Wall-Mounted TV Unit</div>
             </div>
             <div class="gallery-item">
-                <img src="work5.jpg" alt="Bed Frame">
+                <img src="https://images.unsplash.com/photo-1540518614846-7eded433c457?w=800&q=80" alt="Bed Frame">
                 <div class="label">King Size Bed Frame — Solid Wood</div>
             </div>
             <div class="gallery-item">
-                <img src="work6.jpg" alt="Shelving">
+                <img src="https://images.unsplash.com/photo-1594620302200-9a762244a156?w=800&q=80" alt="Shelving">
                 <div class="label">Floor-to-Ceiling Shelving Unit</div>
-            </div>
-        </div>
-    </section>
-
-    <!-- BEFORE / AFTER -->
-    <section class="before-after">
-        <h2 class="section-title">Before → After</h2>
-        <p class="section-subtitle">Watch the transformation happen at your doorstep.</p>
-        <div class="ba-grid">
-            <div class="ba-card">
-                <div class="ba-images">
-                    <img src="before1.jpg" alt="Before">
-                    <img src="after1.jpg" alt="After">
-                </div>
-                <div class="ba-label">
-                    <span>Before</span>
-                    <span>After</span>
-                </div>
-            </div>
-            <div class="ba-card">
-                <div class="ba-images">
-                    <img src="before2.jpg" alt="Before">
-                    <img src="after2.jpg" alt="After">
-                </div>
-                <div class="ba-label">
-                    <span>Before</span>
-                    <span>After</span>
-                </div>
             </div>
         </div>
     </section>
 
     <!-- REVIEWS -->
     <section class="reviews" id="reviews">
+        <p class="section-label">Testimonials</p>
         <h2 class="section-title">What Customers Say</h2>
-        <p class="section-subtitle">Real feedback from real homes.</p>
+        <p class="section-subtitle">Real feedback from real homes in Govindpuram.</p>
         <div class="reviews-grid">
             <div class="review-card">
                 <div class="stars">★★★★★</div>
                 <p>"Bhai ne 2 din mein dining table bana di. Quality ekdum solid hai. Ghar mein hi bana, koi tension nahi thi."</p>
-                <div class="name">— Rajesh M., [Area]</div>
+                <div class="name">— Rajesh M., Govindpuram</div>
             </div>
             <div class="review-card">
                 <div class="stars">★★★★★</div>
                 <p>"Wardrobe bilkul perfect fit hua. Measurements exact the, finish bhi clean. Highly recommended."</p>
-                <div class="name">— Priya S., [Area]</div>
+                <div class="name">— Priya S., Ghaziabad</div>
             </div>
             <div class="review-card">
                 <div class="stars">★★★★★</div>
                 <p>"Price bhi reasonable hai aur kaam bhi. 3 saal ho gaye, abhi bhi jaisa tha waisa hai."</p>
-                <div class="name">— Amit K., [Area]</div>
+                <div class="name">— Amit K., Govindpuram</div>
             </div>
         </div>
     </section>
@@ -538,12 +624,13 @@
     <section class="cta" id="contact">
         <h2>Ready to Build Something?</h2>
         <p>Send me your idea or measurement on WhatsApp. I'll get back within 24 hours with a quote.</p>
-        <a href="https://wa.me/91XXXXXXXXXX?text=Hi%2C%20I%20want%20a%20quote%20for%20custom%20furniture" class="btn">Chat on WhatsApp</a>
+        <a href="https://wa.me/91XXXXXXXXXX?text=Hi%20Saurabh%20ji%2C%20I%20want%20a%20quote%20for%20custom%20furniture" class="btn">Chat on WhatsApp</a>
     </section>
 
     <!-- FOOTER -->
     <footer>
-        <p>&copy; 2025 Oak & Grain | Custom Wooden Furniture | [Your City]</p>
+        <div class="footer-logo">Sharma's Furniture</div>
+        <p>&copy; 2025 Sharma's Furniture | Custom Wooden Furniture | Govindpuram, Ghaziabad</p>
     </footer>
 
     <!-- WHATSAPP FLOATING BUTTON -->
