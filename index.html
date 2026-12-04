@@ -1,258 +1,557 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Heartwood — Crafted to Last</title>
-<style>
-  /* ✏️ CHANGE COLORS HERE */
-  :root {
-    --bg: #1a1208;          /* page background (dark warm brown) */
-    --text: #f5e6d3;        /* cream text */
-    --accent: #c8853a;      /* amber button */
-    --accent-text: #ffffff; /* button text */
-    --shade: rgba(26, 18, 8, 0.55); /* soft backdrop behind text */
-  }
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; background: var(--bg); }
-  body { height: 500vh; background: var(--bg); color: var(--text);
-         font-family: system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; }
-  #scene { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
-  .vignette { position: fixed; inset: 0; pointer-events: none;
-    background: radial-gradient(ellipse at center, transparent 35%, var(--bg) 130%); }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Oak & Grain | Custom Wooden Furniture</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
-  .overlay { position: fixed; top: 50%; left: 50%; width: min(90vw, 760px);
-    text-align: center; opacity: 0; pointer-events: none;
-    transform: translate(-50%, calc(-50% + 24px));
-    transition: opacity 0.6s ease, transform 0.6s ease;
-    padding: 2rem 1.5rem; border-radius: 24px;
-    background: radial-gradient(ellipse at center, var(--shade) 0%, transparent 70%);
-    text-shadow: 0 2px 18px rgba(0,0,0,.6); }
-  .overlay.active { opacity: 1; transform: translate(-50%, -50%); pointer-events: auto; }
-  h1, h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; letter-spacing: .01em; line-height: 1.05; }
-  h1 { font-size: clamp(3rem, 9vw, 6.5rem); }
-  h2 { font-size: clamp(2.4rem, 6.5vw, 4.5rem); }
-  .overlay p { margin-top: 1rem; font-size: clamp(.95rem, 2vw, 1.2rem); opacity: .88; letter-spacing: .04em; }
-  button { margin-top: 1.8rem; padding: .95rem 2.2rem; border: 0; border-radius: 999px; cursor: pointer;
-    background: var(--accent); color: var(--accent-text); font: 600 1rem system-ui, sans-serif;
-    transition: transform .25s ease, box-shadow .25s ease; box-shadow: 0 8px 24px rgba(200,133,58,.35); }
-  button:hover { transform: scale(1.05); }
-  button:focus-visible { outline: 3px solid var(--text); outline-offset: 3px; }
-  .hint { position: fixed; bottom: 1.5rem; left: 50%; transform: translateX(-50%); font-size: .8rem;
-    opacity: .6; transition: opacity .6s; pointer-events: none; }
-  @media (prefers-reduced-motion: reduce) { .overlay { transition: opacity .01s; } html { scroll-behavior: auto; } }
-</style>
+        :root {
+            --wood-dark: #3E2723;
+            --wood-mid: #5D4037;
+            --wood-light: #8D6E63;
+            --cream: #FAF6F2;
+            --warm-white: #FFFDF9;
+            --accent: #A1887F;
+            --text: #2D2D2D;
+            --text-light: #6B5B4F;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text);
+            background: var(--warm-white);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* ===== NAVBAR ===== */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 253, 249, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 1px 0 rgba(62, 39, 35, 0.08);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--wood-dark);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-light);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--wood-dark);
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 6rem 5% 4rem;
+            background: linear-gradient(135deg, var(--cream) 0%, #F0E6DC 100%);
+        }
+
+        .hero-content {
+            max-width: 700px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            color: var(--wood-dark);
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.9rem 2.2rem;
+            background: var(--wood-dark);
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+            font-weight: 500;
+            font-size: 1rem;
+            transition: background 0.3s, transform 0.2s;
+        }
+
+        .btn:hover {
+            background: var(--wood-mid);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--wood-dark);
+            color: var(--wood-dark);
+            margin-left: 1rem;
+        }
+
+        .btn-outline:hover {
+            background: var(--wood-dark);
+            color: white;
+        }
+
+        /* ===== SECTIONS ===== */
+        section {
+            padding: 5rem 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            color: var(--wood-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-light);
+            margin-bottom: 3rem;
+            font-size: 1.05rem;
+        }
+
+        /* ===== ABOUT ===== */
+        .about {
+            background: var(--warm-white);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .about-img {
+            width: 100%;
+            border-radius: 8px;
+            aspect-ratio: 4/3;
+            object-fit: cover;
+            background: #E8D5C4;
+        }
+
+        .about-text h2 {
+            font-size: 2rem;
+            color: var(--wood-dark);
+            margin-bottom: 1rem;
+        }
+
+        .about-text p {
+            color: var(--text-light);
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+
+        .about-text .location {
+            font-weight: 600;
+            color: var(--wood-dark);
+            margin-top: 1.5rem;
+        }
+
+        /* ===== GALLERY ===== */
+        .gallery {
+            background: var(--cream);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            aspect-ratio: 4/3;
+            background: #D7CCC8;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .gallery-item .label {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 1rem;
+            background: linear-gradient(transparent, rgba(62,39,35,0.8));
+            color: white;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        /* ===== BEFORE / AFTER ===== */
+        .before-after {
+            background: var(--warm-white);
+        }
+
+        .ba-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .ba-card {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+        }
+
+        .ba-card .ba-images {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .ba-card .ba-images img {
+            width: 100%;
+            aspect-ratio: 1;
+            object-fit: cover;
+        }
+
+        .ba-card .ba-label {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .ba-card .ba-label span {
+            text-align: center;
+            padding: 0.5rem;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .ba-label span:first-child {
+            background: #EFEBE9;
+            color: var(--text-light);
+        }
+
+        .ba-label span:last-child {
+            background: var(--wood-dark);
+            color: white;
+        }
+
+        /* ===== REVIEWS ===== */
+        .reviews {
+            background: var(--cream);
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .review-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+        }
+
+        .review-card p {
+            color: var(--text-light);
+            font-style: italic;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .review-card .name {
+            font-weight: 600;
+            color: var(--wood-dark);
+            font-size: 0.9rem;
+        }
+
+        .stars {
+            color: #F5A623;
+            margin-bottom: 0.5rem;
+        }
+
+        /* ===== CTA ===== */
+        .cta {
+            text-align: center;
+            background: var(--wood-dark);
+            color: white;
+            padding: 4rem 5%;
+        }
+
+        .cta h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .cta p {
+            color: #D7CCC8;
+            margin-bottom: 2rem;
+        }
+
+        .cta .btn {
+            background: white;
+            color: var(--wood-dark);
+        }
+
+        .cta .btn:hover {
+            background: var(--cream);
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            text-align: center;
+            padding: 2rem 5%;
+            background: #2C1A12;
+            color: #A1887F;
+            font-size: 0.9rem;
+        }
+
+        /* ===== WHATSAPP BUTTON ===== */
+        .whatsapp-btn {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 60px;
+            height: 60px;
+            background: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+            z-index: 999;
+            transition: transform 0.3s;
+        }
+
+        .whatsapp-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .whatsapp-btn svg {
+            width: 32px;
+            height: 32px;
+            fill: white;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .btn-outline {
+                margin-left: 0;
+                margin-top: 1rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
 </head>
 <body>
 
-<canvas id="scene"></canvas>
-<div class="vignette"></div>
+    <!-- NAVBAR -->
+    <nav>
+        <div class="logo">Oak & Grain</div>
+        <ul class="nav-links">
+            <li><a href="#about">About</a></li>
+            <li><a href="#work">My Work</a></li>
+            <li><a href="#reviews">Reviews</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
 
-<!-- ✏️ CHANGE TEXT HERE (section 1: scroll 0–25%) -->
-<section class="overlay" data-range="0,0.25">
-  <h1>Crafted to Last</h1>
-  <p>Premium Handmade Wooden Furniture</p>
-</section>
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Custom Wooden Furniture,<br>Made at Your Home</h1>
+            <p>Handcrafted furniture built to your exact measurements, delivered right where you need it. No factory. No middlemen. Just wood and skill.</p>
+            <a href="https://wa.me/91XXXXXXXXXX" class="btn">Get a Quote on WhatsApp</a>
+            <a href="#work" class="btn btn-outline">See My Work</a>
+        </div>
+    </section>
 
-<!-- ✏️ CHANGE TEXT HERE (section 2: scroll 25–50%) -->
-<section class="overlay" data-range="0.25,0.5">
-  <h2>Handmade in India</h2>
-  <p>Every joint tells a story</p>
-</section>
+    <!-- ABOUT -->
+    <section class="about" id="about">
+        <div class="about-grid">
+            <img src="your-photo.jpg" alt="Me at work" class="about-img">
+            <div class="about-text">
+                <h2>Hi, I'm [Your Name]</h2>
+                <p>I've been crafting custom wooden furniture for [X] years. Every piece is made at your home — measured, built, and finished in front of you. No compromises, no shortcuts.</p>
+                <p>I work with solid teak, sheesham, and oak. From dining tables to wardrobe interiors, if it fits your space, I can build it.</p>
+                <p class="location">📍 Serving [Your City] & surrounding areas</p>
+            </div>
+        </div>
+    </section>
 
-<!-- ✏️ CHANGE TEXT HERE (section 3: scroll 50–75%) -->
-<section class="overlay" data-range="0.5,0.75">
-  <h2>The Collection</h2>
-  <p>Dining · Living · Reading</p>
-</section>
+    <!-- GALLERY -->
+    <section class="gallery" id="work">
+        <h2 class="section-title">Recent Work</h2>
+        <p class="section-subtitle">Every piece is made at the customer's home. Here are some recent projects.</p>
+        <div class="gallery-grid">
+            <div class="gallery-item">
+                <img src="work1.jpg" alt="Dining Table">
+                <div class="label">Solid Teak Dining Table — 6 Seater</div>
+            </div>
+            <div class="gallery-item">
+                <img src="work2.jpg" alt="Wardrobe">
+                <div class="label">Custom Wardrobe with Soft-Close</div>
+            </div>
+            <div class="gallery-item">
+                <img src="work3.jpg" alt="Coffee Table">
+                <div class="label">Sheesham Coffee Table</div>
+            </div>
+            <div class="gallery-item">
+                <img src="work4.jpg" alt="TV Unit">
+                <div class="label">Wall-Mounted TV Unit</div>
+            </div>
+            <div class="gallery-item">
+                <img src="work5.jpg" alt="Bed Frame">
+                <div class="label">King Size Bed Frame — Solid Wood</div>
+            </div>
+            <div class="gallery-item">
+                <img src="work6.jpg" alt="Shelving">
+                <div class="label">Floor-to-Ceiling Shelving Unit</div>
+            </div>
+        </div>
+    </section>
 
-<!-- ✏️ CHANGE TEXT HERE (section 4: scroll 75–100%) -->
-<section class="overlay" data-range="0.75,1.01">
-  <h2>Shop Now</h2>
-  <!-- ✏️ CHANGE BUTTON HERE -->
-  <button onclick="alert('Link this button to your collection page!')">Explore Collection</button>
-</section>
+    <!-- BEFORE / AFTER -->
+    <section class="before-after">
+        <h2 class="section-title">Before → After</h2>
+        <p class="section-subtitle">Watch the transformation happen at your doorstep.</p>
+        <div class="ba-grid">
+            <div class="ba-card">
+                <div class="ba-images">
+                    <img src="before1.jpg" alt="Before">
+                    <img src="after1.jpg" alt="After">
+                </div>
+                <div class="ba-label">
+                    <span>Before</span>
+                    <span>After</span>
+                </div>
+            </div>
+            <div class="ba-card">
+                <div class="ba-images">
+                    <img src="before2.jpg" alt="Before">
+                    <img src="after2.jpg" alt="After">
+                </div>
+                <div class="ba-label">
+                    <span>Before</span>
+                    <span>After</span>
+                </div>
+            </div>
+        </div>
+    </section>
 
-<div class="hint" id="hint">Scroll to enter</div>
+    <!-- REVIEWS -->
+    <section class="reviews" id="reviews">
+        <h2 class="section-title">What Customers Say</h2>
+        <p class="section-subtitle">Real feedback from real homes.</p>
+        <div class="reviews-grid">
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p>"Bhai ne 2 din mein dining table bana di. Quality ekdum solid hai. Ghar mein hi bana, koi tension nahi thi."</p>
+                <div class="name">— Rajesh M., [Area]</div>
+            </div>
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p>"Wardrobe bilkul perfect fit hua. Measurements exact the, finish bhi clean. Highly recommended."</p>
+                <div class="name">— Priya S., [Area]</div>
+            </div>
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p>"Price bhi reasonable hai aur kaam bhi. 3 saal ho gaye, abhi bhi jaisa tha waisa hai."</p>
+                <div class="name">— Amit K., [Area]</div>
+            </div>
+        </div>
+    </section>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
-<script>
-gsap.registerPlugin(ScrollTrigger);
+    <!-- CTA -->
+    <section class="cta" id="contact">
+        <h2>Ready to Build Something?</h2>
+        <p>Send me your idea or measurement on WhatsApp. I'll get back within 24 hours with a quote.</p>
+        <a href="https://wa.me/91XXXXXXXXXX?text=Hi%2C%20I%20want%20a%20quote%20for%20custom%20furniture" class="btn">Chat on WhatsApp</a>
+    </section>
 
-/* ---------- Renderer / scene ---------- */
-const canvas = document.getElementById('scene');
-const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-renderer.setSize(innerWidth, innerHeight);
-renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    <!-- FOOTER -->
+    <footer>
+        <p>&copy; 2025 Oak & Grain | Custom Wooden Furniture | [Your City]</p>
+    </footer>
 
-const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x1a1208);
-scene.fog = new THREE.Fog(0x1a1208, 28, 60);
+    <!-- WHATSAPP FLOATING BUTTON -->
+    <a href="https://wa.me/91XXXXXXXXXX" class="whatsapp-btn" target="_blank">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+    </a>
 
-const camera = new THREE.PerspectiveCamera(60, innerWidth / innerHeight, 0.1, 100);
-camera.position.set(0, 5, 20);
-
-/* ---------- Materials (wood-like palette) ---------- */
-const M = (c, r = 0.7, m = 0) => new THREE.MeshStandardMaterial({ color: c, roughness: r, metalness: m });
-const oak = M(0xc68b4a), walnut = M(0x5b3a24, .6), tan = M(0xd9b27c), amber = M(0xe0a04a, .5),
-      leather = M(0x7a3b22, .45), darkWood = M(0x3d2615), floorMat = M(0xb48552, .8),
-      wall = M(0x8a6444, .9), rug = M(0x9c4a2f, 1),
-      glass = new THREE.MeshPhysicalMaterial({ color: 0xffe9c4, transparent: true, opacity: .22, roughness: .05, metalness: .1 }),
-      shade = new THREE.MeshStandardMaterial({ color: 0xffd9a0, emissive: 0xffb454, emissiveIntensity: .9, side: THREE.DoubleSide });
-
-function box(w, h, d, x, y, z, mat, parent = scene) {
-  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
-  m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; parent.add(m); return m;
-}
-function cyl(rt, rb, h, x, y, z, mat, parent = scene, seg = 24, open = false) {
-  const m = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, seg, 1, open), mat);
-  m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; parent.add(m); return m;
-}
-
-/* ---------- Diorama base: floor, walls ---------- */
-box(24, .6, 32, 0, -.3, -2, floorMat);               // floor slab
-box(26, .4, 34, 0, -.8, -2, darkWood);               // plinth
-box(.4, 7, 32, -12, 3.5, -2, wall);                  // left wall
-box(.4, 7, 32, 12, 3.5, -2, wall);                   // right wall
-box(24, 7, .4, 0, 3.5, -18, wall);                   // back wall
-
-/* Storefront (oak) with glass door at z = 10 */
-const FZ = 10;
-box(10.4, 7, .6, -6.8, 3.5, FZ, oak);                // left front
-box(10.4, 7, .6, 6.8, 3.5, FZ, oak);                 // right front
-box(3.6, 2.4, .6, 0, 5.8, FZ, oak);                  // lintel above door
-box(.25, 4.6, .5, -1.7, 2.3, FZ, walnut);            // door frame L
-box(.25, 4.6, .5, 1.7, 2.3, FZ, walnut);             // door frame R
-box(.1, 4.6, .3, 0, 2.3, FZ, walnut);                // door split
-box(1.6, 4.4, .08, -.85, 2.3, FZ, glass).castShadow = false;
-box(1.6, 4.4, .08, .85, 2.3, FZ, glass).castShadow = false;
-[-7, 7].forEach(x => { box(5, 3, .08, x, 3.2, FZ + .34, glass).castShadow = false; });   // shop windows
-// sign
-const sc = document.createElement('canvas'); sc.width = 512; sc.height = 128;
-const g = sc.getContext('2d'); g.fillStyle = '#3d2615'; g.fillRect(0, 0, 512, 128);
-g.fillStyle = '#f5e6d3'; g.font = '64px Georgia, serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
-g.fillText('HEARTWOOD', 256, 66);   // ✏️ brand name on the shop sign
-const sign = new THREE.Mesh(new THREE.PlaneGeometry(3.4, .85), new THREE.MeshStandardMaterial({ map: new THREE.CanvasTexture(sc), emissive: 0x2a1a0a }));
-sign.position.set(0, 5.8, FZ + .32); scene.add(sign);
-box(3.8, .2, 1, 0, 4.7, FZ + .5, amber);             // awning ledge
-
-/* ---------- Lobby: walnut dining table + 4 chairs (center, z=3) ---------- */
-const rug1 = cyl(4.6, 4.6, .05, 0, .03, 3, rug, scene, 48); rug1.castShadow = false;
-box(4.2, .22, 2.4, 0, 1.6, 3, walnut);
-[[-1.8, -1], [1.8, -1], [-1.8, 1], [1.8, 1]].forEach(([x, z]) => box(.25, 1.5, .25, x, .8, 3 + z, walnut));
-function chair(x, z, rot) {
-  const c = new THREE.Group(); c.position.set(x, 0, z); c.rotation.y = rot;
-  box(1, .15, 1, 0, 1.05, 0, tan, c);
-  box(1, 1.1, .12, 0, 1.7, -.44, tan, c);
-  [[-.4, -.4], [.4, -.4], [-.4, .4], [.4, .4]].forEach(([a, b]) => box(.12, 1, .12, a, .5, b, oak, c));
-  scene.add(c);
-}
-chair(-1.1, 1.0, 0); chair(1.1, 1.0, 0);                          // near side (facing -z)
-chair(-1.1, 5.0, Math.PI); chair(1.1, 5.0, Math.PI);              // far side (facing +z)
-cyl(.35, .25, .4, 0, 1.92, 3, amber);                              // centerpiece bowl
-
-/* ---------- Living area (back): leather sofa + carved bookshelf ---------- */
-const rug2 = box(7, .05, 4.5, -2, .03, -6, rug); rug2.castShadow = false;
-const sofa = new THREE.Group(); sofa.position.set(-3.5, 0, -6.5);
-box(4.2, .6, 1.8, 0, .6, 0, darkWood, sofa);
-box(4.2, .9, .5, 0, 1.4, -.75, leather, sofa);
-box(.5, 1.2, 1.8, -1.85, .95, 0, leather, sofa);
-box(.5, 1.2, 1.8, 1.85, .95, 0, leather, sofa);
-box(1.6, .35, 1.3, -.8, 1.05, .1, leather, sofa);
-box(1.6, .35, 1.3, .8, 1.05, .1, leather, sofa);
-scene.add(sofa);
-const shelf = new THREE.Group(); shelf.position.set(5, 0, -7);
-box(3, 5.5, .8, 0, 2.75, 0, walnut, shelf);
-for (let i = 0; i < 4; i++) {
-  box(2.7, .12, .7, 0, 1 + i * 1.2, .06, oak, shelf);
-  let bx = -1.1;
-  while (bx < 1.1) {                                     // books
-    const w = .15 + Math.random() * .15, h = .7 + Math.random() * .3;
-    box(w, h, .45, bx, 1.06 + i * 1.2 + h / 2, .1, M([0x8b2e1f, 0x2f4a3a, 0xc8853a, 0x3a2a5a, 0xd9b27c][Math.floor(Math.random() * 5)]), shelf);
-    bx += w + .03;
-  }
-}
-box(3.4, .25, 1, 0, 5.6, 0, oak, shelf);                // carved cornice
-for (let i = -3; i <= 3; i++) cyl(.12, .12, .3, i * .42, 5.9, .3, amber, shelf, 12); // carved finials
-scene.add(shelf);
-
-/* ---------- Reading nook (far back): armchair + floor lamp ---------- */
-const nr = cyl(2.6, 2.6, .05, 0, .03, -13, rug, scene, 40); nr.castShadow = false;
-const arm = new THREE.Group(); arm.position.set(0, 0, -13.2);
-box(1.9, .5, 1.7, 0, .75, 0, oak, arm);
-box(1.9, 1.9, .3, 0, 1.6, -.7, oak, arm);
-box(.3, 1.1, 1.7, -.95, 1.3, 0, walnut, arm);
-box(.3, 1.1, 1.7, .95, 1.3, 0, walnut, arm);
-box(1.4, .3, 1.3, 0, 1.15, .1, leather, arm);
-[[-.8, -.7], [.8, -.7], [-.8, .7], [.8, .7]].forEach(([a, b]) => box(.18, .5, .18, a, .25, b, darkWood, arm));
-scene.add(arm);
-cyl(.4, .4, .1, 2.8, .05, -13, darkWood);              // lamp base
-cyl(.06, .06, 4, 2.8, 2.05, -13, amber);               // lamp pole
-cyl(.45, .75, .9, 2.8, 4.3, -13, shade, scene, 24, true); // lamp shade
-box(1, 1.2, 1, -2.4, .6, -13, walnut);                 // side table
-cyl(.25, .3, .5, -2.4, 1.45, -13, tan);
-
-/* ---------- Lighting (warm golden) ---------- */
-scene.add(new THREE.AmbientLight(0xffd9a8, .55));
-const sun = new THREE.DirectionalLight(0xffc98a, .6);
-sun.position.set(8, 16, 14); sun.castShadow = true;
-sun.shadow.mapSize.set(2048, 2048); sun.shadow.radius = 4;
-Object.assign(sun.shadow.camera, { left: -20, right: 20, top: 20, bottom: -22, near: 1, far: 50 });
-scene.add(sun);
-function pl(x, y, z, i, d = 18, shadow = false) {
-  const l = new THREE.PointLight(0xffb454, i, d, 1.6); l.position.set(x, y, z); l.castShadow = shadow; scene.add(l); return l;
-}
-pl(0, 6, 8, 1.1); pl(0, 5.5, 3, 1.6, 16, true); pl(-2, 5.5, -6, 1.4, 16); pl(2.8, 4, -13, 1.8, 14, true); pl(0, 5, -12, .7);
-
-/* ---------- Camera path (CatmullRomCurve3) ---------- */
-const path = new THREE.CatmullRomCurve3([
-  new THREE.Vector3(0, 5, 20),       // outside storefront
-  new THREE.Vector3(0, 3.6, 12.5),   // approaching the glass door
-  new THREE.Vector3(0, 3.0, 6.5),    // through the door
-  new THREE.Vector3(0, 3.0, 0),      // over the dining table
-  new THREE.Vector3(.4, 2.7, -6),    // between sofa and bookshelf
-  new THREE.Vector3(0, 2.5, -9.5)    // reading nook
-], false, 'catmullrom', .5);
-
-let target = 0, smooth = 0;
-const look = new THREE.Vector3(), pos = new THREE.Vector3(), tan_ = new THREE.Vector3();
-ScrollTrigger.create({
-  trigger: document.body, start: 'top top', end: 'bottom bottom',
-  onUpdate: s => { target = s.progress; }
-});
-
-/* ---------- Text overlays ---------- */
-const overlays = [...document.querySelectorAll('.overlay')].map(el => ({ el, r: el.dataset.range.split(',').map(Number) }));
-const hint = document.getElementById('hint');
-function updateText(p) {
-  overlays.forEach(({ el, r }) => el.classList.toggle('active', p >= r[0] && p < r[1]));
-  hint.style.opacity = p < .02 ? .6 : 0;
-}
-
-/* ---------- Render loop ---------- */
-function frame() {
-  smooth += (target - smooth) * .08;                      // eased follow
-  const t = Math.min(Math.max(smooth, 0), 1);
-  path.getPoint(t, pos); camera.position.copy(pos);
-  path.getTangentAt(t, tan_);
-  // look slightly ahead on the path (tangent guarantees a valid target at the very end)
-  look.copy(path.getPoint(Math.min(t + .05, 1))).addScaledVector(tan_, 3);
-  look.y -= .35;
-  camera.lookAt(look);
-  updateText(target);
-  renderer.render(scene, camera);
-  requestAnimationFrame(frame);
-}
-frame();
-
-addEventListener('resize', () => {
-  camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
-  renderer.setSize(innerWidth, innerHeight);
-});
-</script>
 </body>
-</html>
+</html>   
